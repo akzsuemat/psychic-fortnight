@@ -5,31 +5,148 @@
   "nazwa": "Barber Przykład",
   "nazwaKrotka": "Barber Przykład",
   "telefon": "123 456 789",
-  "adres": { "ulica": "ul. Przykładowa 4", "kod": "32-090", "miasto": "Słomniki" },
+  "adres": {
+    "ulica": "ul. Przykładowa 4",
+    "kod": "32-090",
+    "miasto": "Słomniki"
+  },
   "mapaZapytanie": "Słomniki",
   "rezerwacja": "https://booksy.com/",
-  "godziny": { "pon": "10:00-19:00", "wt": "10:00-19:00", "sr": "10:00-19:00", "czw": "10:00-19:00", "pt": "10:00-19:00", "sob": "09:00-14:00", "nd": "zamknięte" },
+  "godziny": {
+    "pon": "10:00-19:00",
+    "wt": "10:00-19:00",
+    "sr": "10:00-19:00",
+    "czw": "10:00-19:00",
+    "pt": "10:00-19:00",
+    "sob": "09:00-14:00",
+    "nd": "zamknięte"
+  },
   "historia": {
-    "klatki": { "desktop": "img/historia/desktop/frame-", "mobile": "img/historia/mobile/frame-", "liczba": 72 },
+    "klatki": {
+      "desktop": "img/historia/desktop/frame-",
+      "mobile": "img/historia/mobile/frame-",
+      "liczba": 120
+    },
     "rozdzialy": [
-      { "nad": "Barber w Słomnikach", "naglowek": "Męskie cięcie.|Bez pośpiechu.", "tekst": "Strzyżenie, fade i broda u jednej osoby, od konsultacji po ostatnie poprawki.", "przycisk": "Zarezerwuj fotel" },
-      { "nad": "Precyzja", "naglowek": "Kontur, który|trzyma formę.", "tekst": "Brzytwa, gorący ręcznik i olejek. Linia brody wygląda dobrze także po tygodniu." },
-      { "nad": "Twój czas", "naglowek": "Usiądź.|Resztą zajmiemy się my.", "tekst": "Kawa, spokojna rozmowa albo cisza. Wychodzisz po godzinie.", "przycisk": "Sprawdź wolne terminy", "link": "https://booksy.com/" }
+      {
+        "nad": "Barber w Słomnikach",
+        "naglowek": "Męskie cięcie.|Bez pośpiechu.",
+        "tekst": "Strzyżenie, fade i broda u jednej osoby, od konsultacji po ostatnie poprawki.",
+        "przycisk": "Zarezerwuj fotel"
+      },
+      {
+        "nad": "Precyzja",
+        "naglowek": "Kontur, który|trzyma formę.",
+        "tekst": "Brzytwa, gorący ręcznik i olejek. Linia brody wygląda dobrze także po tygodniu."
+      },
+      {
+        "nad": "Twój czas",
+        "naglowek": "Usiądź.|Resztą zajmiemy się my.",
+        "tekst": "Kawa, spokojna rozmowa albo cisza. Wychodzisz po godzinie.",
+        "przycisk": "Sprawdź wolne terminy",
+        "link": "https://booksy.com/"
+      }
     ]
   },
-  "oNas": { "tytul": "Jak pracujemy", "akapity": ["Zaczynamy od rozmowy o tym, jak nosisz włosy na co dzień, a dopiero potem bierzemy maszynkę.", "Jedna wizyta, jeden klient. Nie przyjmujemy dwóch osób naraz, więc nikt nie czeka na fotelu."] },
+  "oNas": {
+    "tytul": "Jak pracujemy",
+    "akapity": [
+      "Zaczynamy od rozmowy o tym, jak nosisz włosy na co dzień, a dopiero potem bierzemy nożyczki.",
+      "Jedna wizyta, jeden klient. Nie przyjmujemy dwóch osób naraz, więc nikt nie czeka na fotelu."
+    ]
+  },
   "uslugi": [
-    { "nazwa": "Włosy", "pozycje": [{ "nazwa": "Strzyżenie męskie / fade", "opis": "Mycie, cięcie i stylizacja", "czas": "45 min", "cena": "90 zł" }, { "nazwa": "Strzyżenie maszynką", "czas": "30 min", "cena": "60 zł" }, { "nazwa": "Strzyżenie dziecięce", "opis": "Do 12 lat", "czas": "30 min", "cena": "55 zł" }] },
-    { "nazwa": "Broda", "pozycje": [{ "nazwa": "Broda: kształt i kontur", "opis": "Brzytwa, gorący ręcznik, olejek", "czas": "30 min", "cena": "70 zł" }, { "nazwa": "Odsiwianie brody", "czas": "20 min", "cena": "60 zł" }] },
-    { "nazwa": "Pakiety", "pozycje": [{ "nazwa": "Włosy + broda", "opis": "Pełny reset", "czas": "75 min", "cena": "150 zł" }, { "nazwa": "Ojciec + syn", "czas": "75 min", "cena": "135 zł" }] }
+    {
+      "nazwa": "Włosy",
+      "pozycje": [
+        {
+          "nazwa": "Strzyżenie męskie / fade",
+          "opis": "Mycie, cięcie i stylizacja",
+          "czas": "45 min",
+          "cena": "90 zł"
+        },
+        {
+          "nazwa": "Strzyżenie maszynką",
+          "czas": "30 min",
+          "cena": "60 zł"
+        },
+        {
+          "nazwa": "Strzyżenie dziecięce",
+          "opis": "Do 12 lat",
+          "czas": "30 min",
+          "cena": "55 zł"
+        }
+      ]
+    },
+    {
+      "nazwa": "Broda",
+      "pozycje": [
+        {
+          "nazwa": "Broda: kształt i kontur",
+          "opis": "Brzytwa, gorący ręcznik, olejek",
+          "czas": "30 min",
+          "cena": "70 zł"
+        },
+        {
+          "nazwa": "Odsiwianie brody",
+          "czas": "20 min",
+          "cena": "60 zł"
+        }
+      ]
+    },
+    {
+      "nazwa": "Pakiety",
+      "pozycje": [
+        {
+          "nazwa": "Włosy + broda",
+          "opis": "Pełny reset",
+          "czas": "75 min",
+          "cena": "150 zł"
+        },
+        {
+          "nazwa": "Ojciec + syn",
+          "czas": "75 min",
+          "cena": "135 zł"
+        }
+      ]
+    }
   ],
   "cennikUwaga": "Ceny przykładowe. Aktualną ofertę potwierdź telefonicznie.",
-  "baner": { "tekst": "Klasyka nie wychodzi z mody.|Ostre linie, spokojna ręka.", "przycisk": "Zarezerwuj fotel" },
-  "opinie": { "ocena": "5,0", "liczba": "125", "cytaty": [{ "tekst": "Najlepszy fade w okolicy. Wszystko na spokojnie i bez pośpiechu.", "autor": "Klient, opinia w Google" }, { "tekst": "Broda wygląda dobrze jeszcze tydzień po wizycie.", "autor": "Klient, opinia w Google" }], "linkOpinie": "https://www.google.com/maps" },
+  "baner": {
+    "tekst": "Klasyka nie wychodzi z mody.|Ostre linie, spokojna ręka.",
+    "przycisk": "Zarezerwuj fotel"
+  },
+  "opinie": {
+    "ocena": "5,0",
+    "liczba": "125",
+    "cytaty": [
+      {
+        "tekst": "Najlepszy fade w okolicy. Wszystko na spokojnie i bez pośpiechu.",
+        "autor": "Klient, opinia w Google"
+      },
+      {
+        "tekst": "Broda wygląda dobrze jeszcze tydzień po wizycie.",
+        "autor": "Klient, opinia w Google"
+      }
+    ],
+    "linkOpinie": "https://www.google.com/maps"
+  },
   "faq": [
-    { "pytanie": "Czy muszę umówić się wcześniej?", "odpowiedz": "Najlepiej tak. Wolne terminy widać w rezerwacji online, a w razie pytań wystarczy zadzwonić." },
-    { "pytanie": "Jak przygotować brodę do wizyty?", "odpowiedz": "Nie przycinaj jej sam przez 2–3 tygodnie przed wizytą. Łatwiej wtedy nadać jej dobry kształt." },
-    { "pytanie": "Jak mogę zapłacić?", "odpowiedz": "Gotówką, kartą albo BLIKIEM." }
+    {
+      "pytanie": "Czy muszę umówić się wcześniej?",
+      "odpowiedz": "Najlepiej tak. Wolne terminy widać w rezerwacji online, a w razie pytań wystarczy zadzwonić."
+    },
+    {
+      "pytanie": "Jak przygotować brodę do wizyty?",
+      "odpowiedz": "Nie przycinaj jej sam przez 2–3 tygodnie przed wizytą. Łatwiej wtedy nadać jej dobry kształt."
+    },
+    {
+      "pytanie": "Jak mogę zapłacić?",
+      "odpowiedz": "Gotówką, kartą albo BLIKIEM."
+    }
   ],
-  "seo": { "tytul": "Barber Słomniki – strzyżenie męskie, fade i broda", "opis": "Barber w Słomnikach: strzyżenie męskie, fade, broda brzytwą. Cennik, godziny, rezerwacja online." }
+  "seo": {
+    "tytul": "Barber Słomniki – strzyżenie męskie, fade i broda",
+    "opis": "Barber w Słomnikach: strzyżenie męskie, fade, broda brzytwą. Cennik, godziny, rezerwacja online."
+  }
 }

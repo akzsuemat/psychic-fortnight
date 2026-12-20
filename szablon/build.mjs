@@ -94,6 +94,68 @@ function hero(k, b) {
     </section>`;
 }
 
+// Kinowa historia: sekcja przypięta do ekranu, a przewijanie przesuwa klatki wideo i zmienia rozdziały tekstu.
+function historia(k, b) {
+  const h = k.historia;
+  const kl = h.klatki;
+  const r = h.rozdzialy || [];
+  const dane = kl ? JSON.stringify({ d: kl.desktop, m: kl.mobile || kl.desktop, n: kl.liczba, nm: kl.liczbaMobile || kl.liczba, ext: kl.rozszerzenie || "webp", cyfry: kl.cyfry || 4 }) : "";
+  const tlo = kl
+    ? `<canvas class="historia-plotno" data-klatki='${esc(dane)}' aria-hidden="true"></canvas><img class="historia-start" src="${esc(kl.desktop)}${"0".repeat(kl.cyfry || 4)}.${esc(kl.rozszerzenie || "webp")}" alt="" fetchpriority="high">`
+    : h.wideo ? `<video class="historia-plotno" autoplay muted loop playsinline${h.zdjecie ? ` poster="${esc(h.zdjecie)}"` : ""}><source src="${esc(h.wideo)}" type="video/mp4"></video>`
+    : h.zdjecie ? `<img class="historia-plotno" src="${esc(h.zdjecie)}" alt="">` : grafiki[b.grafika]();
+  return `
+    <section class="historia" style="--rozdzialy:${r.length}" data-historia aria-label="${esc(k.nazwa)}">
+      <div class="historia-pin">
+        <div class="historia-tlo">${tlo}</div>
+        <div class="historia-cien" aria-hidden="true"></div>
+        <div class="wrap historia-tresc">
+          ${r.map((c, i) => {
+            const linie = c.naglowek.split("|");
+            const Tag = i === 0 ? "h1" : "h2";
+            return `
+          <div class="rozdzial${i === 0 ? " aktywny" : ""}" data-rozdzial="${i}">
+            ${c.nad ? `<p class="nad">${esc(c.nad)}</p>` : ""}
+            <${Tag}>${linie.map((l, j) => `<span class="linia${j === linie.length - 1 && linie.length > 1 ? " akcent" : ""}" style="--i:${j}"><span>${esc(l.trim())}</span></span>`).join(" ")}</${Tag}>
+            ${c.tekst ? `<p class="podtytul">${esc(c.tekst)}</p>` : ""}
+            ${c.przycisk ? `<div class="przyciski"><a class="btn" href="${esc(c.link || `tel:${tel(k.telefon)}`)}">${esc(c.przycisk)}</a>${i === 0 && k.uslugi?.length ? `<a class="btn drugi" href="#uslugi">${esc(b.etykiety.uslugi)}</a>` : ""}</div>` : ""}
+          </div>`;
+          }).join("")}
+        </div>
+        <div class="wrap historia-dol">
+          <a class="pomin-historie" href="#${k.oNas ? "o-nas" : "uslugi"}">Przewiń dalej</a>
+          <div class="postep" aria-hidden="true"><span data-numer>01</span><span class="pasek"><span data-pasek></span></span><span>${String(r.length).padStart(2, "0")}</span></div>
+          <span class="adres-mini">${esc(k.adres.ulica)}, ${esc(k.adres.miasto)}</span>
+        </div>
+      </div>
+    </section>`;
+}
+
+function baner(k) {
+  if (!k.baner) return "";
+  const x = k.baner;
+  return `
+    <section class="baner"${x.zdjecie ? ` style="--baner:url('${esc(x.zdjecie)}')"` : ""}>
+      <div class="wrap">
+        <h2>${x.tekst.split("|").map((l, j, a) => `<span class="${j === a.length - 1 && a.length > 1 ? "akcent" : ""}">${esc(l.trim())}</span>`).join(" ")}</h2>
+        ${x.przycisk ? `<a class="btn" href="${esc(x.link || `tel:${tel(k.telefon)}`)}">${esc(x.przycisk)}</a>` : ""}
+      </div>
+    </section>`;
+}
+
+function faq(k) {
+  if (!k.faq?.length) return "";
+  return `
+    <section id="pytania" class="sekcja">
+      <div class="wrap dwie">
+        <h2>Przed wizytą</h2>
+        <div class="faq">
+          ${k.faq.map((q) => `<details><summary>${esc(q.pytanie)}</summary><p>${esc(q.odpowiedz)}</p></details>`).join("")}
+        </div>
+      </div>
+    </section>`;
+}
+
 function oNas(k) {
   if (!k.oNas) return "";
   const [pierwszy, ...reszta] = k.oNas.akapity;
@@ -127,7 +189,7 @@ function uslugi(k, b) {
             <h3>${esc(g.nazwa)}</h3>
             ${g.opis ? `<p class="opis">${esc(g.opis)}</p>` : ""}
             <ul class="cennik">${(g.pozycje || []).map((p) => `
-              <li><span class="poz">${esc(p.nazwa)}${p.opis ? `<small>${esc(p.opis)}</small>` : ""}</span><span class="kropki" aria-hidden="true"></span>${p.cena ? `<span class="cena">${esc(p.cena)}</span>` : ""}</li>`).join("")}
+              <li><span class="poz">${esc(p.nazwa)}${p.opis ? `<small>${esc(p.opis)}</small>` : ""}</span><span class="kropki" aria-hidden="true"></span>${p.czas ? `<span class="czas">${esc(p.czas)}</span>` : ""}${p.cena ? `<span class="cena">${esc(p.cena)}</span>` : ""}</li>`).join("")}
             </ul>
           </div>`).join("")}
         </div>
@@ -230,12 +292,13 @@ function render(k, fontCss) {
     k.zespol?.length && ["#zespol", b.etykiety.zespol],
     k.galeria?.length && ["#galeria", b.etykiety.galeria],
     k.opinie && ["#opinie", "Opinie"],
+    k.faq?.length && ["#pytania", "Pytania"],
     ["#kontakt", "Kontakt"],
   ].filter(Boolean);
   const godzinyJs = JSON.stringify(DNI.map(([d]) => k.godziny?.[d] || "zamknięte"));
 
   return `<!DOCTYPE html>
-<html lang="pl" data-motyw="${b.motyw}" data-branza="${esc(k.branza)}">
+<html lang="pl" data-motyw="${b.motyw}" data-branza="${esc(k.branza)}"${k.historia ? " data-historia-strona" : ""}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -248,6 +311,7 @@ function render(k, fontCss) {
   <style>${fontCss}:root{--tlo:${c.tlo};--powierzchnia:${c.powierzchnia};--tekst:${c.tekst};--tekst-slaby:${c.tekstSlaby};--akcent:${c.akcent};--akcent-tlo:${c.akcentTlo};--iskra:${c.iskra};--f-nagl:"${czcionki[b.naglowki].rodzina}",system-ui,sans-serif;--f-tekst:"${czcionki[b.tekst].rodzina}",system-ui,sans-serif}</style>
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">${jsonLd(k, b)}</script>
+  ${k.faq?.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: k.faq.map((q) => ({ "@type": "Question", name: q.pytanie, acceptedAnswer: { "@type": "Answer", text: q.odpowiedz } })) }).replace(/</g, "\\u003c")}</script>` : ""}
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -261,12 +325,14 @@ function render(k, fontCss) {
     </div>
   </header>
   <main id="tresc">
-    ${hero(k, b)}
+    ${k.historia ? historia(k, b) : hero(k, b)}
     ${oNas(k)}
     ${uslugi(k, b)}
+    ${baner(k)}
     ${zespol(k, b)}
     ${galeria(k, b)}
     ${opinie(k, b)}
+    ${faq(k)}
     ${kontakt(k, b)}
   </main>
   <footer class="stopka">

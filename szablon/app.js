@@ -73,6 +73,59 @@
   const wiersz = $(`.godziny tr[data-dzien="${dzis}"]`);
   if (wiersz) wiersz.classList.add("dzis");
 
+  // Kinowa historia: przewijanie przesuwa klatki na płótnie i przełącza rozdziały tekstu
+  const hist = $("[data-historia]");
+  if (hist) {
+    const rozdz = $$("[data-rozdzial]", hist), numer = $("[data-numer]", hist), pasek = $("[data-pasek]", hist);
+    const plotno = $("canvas[data-klatki]", hist);
+    let aktywny = 0, klatki = [], ctx, cfg, ostatnia = -1, kolejka = false;
+
+    if (plotno) {
+      cfg = JSON.parse(plotno.dataset.klatki);
+      ctx = plotno.getContext("2d");
+      const mobile = matchMedia("(max-width: 760px)").matches;
+      const baza = mobile ? cfg.m : cfg.d, n = mobile ? cfg.nm : cfg.n;
+      const url = (i) => `${baza}${String(i).padStart(cfg.cyfry, "0")}.${cfg.ext}`;
+      klatki = Array.from({ length: n });
+      // Najpierw co ósma klatka (szybki podgląd całości), potem reszta
+      const kolej = [...Array(n).keys()].sort((a, b) => (a % 8 === 0 ? 0 : 1) - (b % 8 === 0 ? 0 : 1) || a - b);
+      kolej.forEach((i) => { const im = new Image(); im.decoding = "async"; im.src = url(i); im.onload = () => { klatki[i] = im; if (i === 0 || ostatnia < 0) rysuj(true); }; });
+      const rozmiar = () => { const dpr = Math.min(devicePixelRatio || 1, 2); plotno.width = plotno.clientWidth * dpr; plotno.height = plotno.clientHeight * dpr; ostatnia = -1; rysuj(true); };
+      addEventListener("resize", rozmiar); requestAnimationFrame(rozmiar);
+    }
+
+    function postepHistorii() {
+      const r = hist.getBoundingClientRect(), zakres = hist.offsetHeight - innerHeight;
+      return Math.min(1, Math.max(0, -r.top / (zakres || 1)));
+    }
+    function najblizsza(i) {
+      for (let d = 0; d < klatki.length; d++) { if (klatki[i - d]) return klatki[i - d]; if (klatki[i + d]) return klatki[i + d]; }
+    }
+    function rysuj(wymus) {
+      const p = postepHistorii();
+      if (ctx && klatki.length) {
+        const i = Math.min(klatki.length - 1, Math.round(p * (klatki.length - 1)));
+        if (wymus || i !== ostatnia) {
+          const im = najblizsza(i);
+          if (im) {
+            const W = plotno.width, H = plotno.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+            const w = im.naturalWidth * s, h = im.naturalHeight * s;
+            ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+            hist.classList.add("plotno-gotowe");
+            ostatnia = i;
+          }
+        }
+      }
+      const nowy = Math.min(rozdz.length - 1, Math.floor(p * rozdz.length * 0.999));
+      if (nowy !== aktywny) { rozdz[aktywny]?.classList.remove("aktywny"); rozdz[nowy]?.classList.add("aktywny"); aktywny = nowy; }
+      if (numer) numer.textContent = String(aktywny + 1).padStart(2, "0");
+      if (pasek) pasek.style.transform = `scaleX(${p})`;
+      kolejka = false;
+    }
+    addEventListener("scroll", () => { if (!kolejka) { kolejka = true; requestAnimationFrame(() => rysuj()); } }, { passive: true });
+    rysuj(true);
+  }
+
   // Wideo w nagłówku nie gra, gdy ktoś woli ograniczony ruch
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) $$("video[autoplay]").forEach((v) => { v.pause(); v.removeAttribute("autoplay"); });
 })();

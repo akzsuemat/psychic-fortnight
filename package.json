@@ -18,6 +18,7 @@
   },
   "homepage": "https://github.com/akzsuemat/psychic-fortnight#readme",
   "devDependencies": {
+    "@fontsource-variable/big-shoulders-display": "^5.3.1",
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",

@@ -7,6 +7,7 @@ export const czcionki = {
   syne: { rodzina: "Syne", pakiet: "@fontsource-variable/syne", plik: "syne", waga: "400 800" },
   manrope: { rodzina: "Manrope", pakiet: "@fontsource-variable/manrope", plik: "manrope", waga: "200 800" },
   young: { rodzina: "Young Serif", pakiet: "@fontsource/young-serif", plik: "young-serif", waga: "400", stala: true },
+  bigshoulders: { rodzina: "Big Shoulders Display", pakiet: "@fontsource-variable/big-shoulders-display", plik: "big-shoulders-display", waga: "100 900" },
   worksans: { rodzina: "Work Sans", pakiet: "@fontsource-variable/work-sans", plik: "work-sans", waga: "100 900" },
 };
 
@@ -37,5 +38,14 @@ export const branze = {
     naglowki: "young", tekst: "worksans",
     grafika: "zar",
     etykiety: { uslugi: "Menu", zespol: "Kuchnia", galeria: "Z naszego pieca", przycisk: "Zadzwoń i zamów", opinie: "Co mówią goście" },
+  },
+  // Premium dla barbera: grafit, mosiądz, wąska, wysoka typografia i kinowa historia przewijana klatka po klatce.
+  barber: {
+    schemaType: "BarberShop",
+    motyw: "ciemny",
+    kolory: { tlo: "#141518", powierzchnia: "#1C1D21", tekst: "#F2F0EC", tekstSlaby: "#A9A7A2", akcent: "#C9974A", akcentTlo: "#24221F", iskra: "#C9974A" },
+    naglowki: "bigshoulders", tekst: "manrope",
+    grafika: "zar",
+    etykiety: { uslugi: "Usługi i ceny", zespol: "Barberzy", galeria: "Nasze cięcia", przycisk: "Zarezerwuj fotel", opinie: "Co mówią klienci" },
   },
 };

@@ -1,6 +1,6 @@
 # Szablon stron dla lokalnych firm
 
-Jeden responsywny szablon (telefon, tablet, komputer) z wariantami dla branż: **stomatolog**, **fryzjer**, **gastronomia**. Dla każdego klienta tworzysz jeden plik z danymi, a skrypt generuje gotową, statyczną stronę do wgrania na Hostinger albo serwer klienta.
+Jeden responsywny szablon (telefon, tablet, komputer) z wariantami dla branż: **stomatolog**, **fryzjer**, **gastronomia**, **barber** (premium). Dla każdego klienta tworzysz jeden plik z danymi, a skrypt generuje gotową, statyczną stronę do wgrania na Hostinger albo serwer klienta.
 
 ## Jak zrobić stronę dla nowego klienta
 
@@ -27,6 +27,31 @@ Nagłówek ma miejsce na wideo albo duże zdjęcie, wycięte w kształt branży 
 
 Najlepiej sprawdza się wideo pionowe 4:5, 5–8 sekund, w pętli, bez dźwięku, do ok. 4 MB. Zdjęcie służy jako okładka, zanim wideo się wczyta. Galeria przyjmuje zarówno zdjęcia, jak i krótkie pliki `.mp4`.
 
+## Pakiet premium: kinowa historia przewijana klatka po klatce
+
+Zamiast zwykłego nagłówka strona może zaczynać się od przypiętej sekcji, w której przewijanie odtwarza wideo klatka po klatce, a tekst zmienia się w 2–4 rozdziałach. Przykład: `klienci/demo-barber.json` (branża `barber`, klatki zastępcze do podmiany).
+
+1. Wygeneruj w Higgsfield wideo 5–10 sekund, najlepiej jeden płynny ruch kamery (np. najazd na fotel, cięcie z bliska, odwrócenie klienta do kamery).
+2. Zamień je na klatki (potrzebny ffmpeg):
+
+   ```
+   szablon/klatki.sh wideo.mp4 klienci/<slug>/historia 120
+   ```
+
+3. W pliku klienta dodaj sekcję `historia`:
+
+   ```json
+   "historia": {
+     "klatki": { "desktop": "img/historia/desktop/frame-", "mobile": "img/historia/mobile/frame-", "liczba": 120 },
+     "rozdzialy": [
+       { "nad": "Barber w Słomnikach", "naglowek": "Męskie cięcie.|Bez pośpiechu.", "tekst": "…", "przycisk": "Zarezerwuj fotel" },
+       { "nad": "Precyzja", "naglowek": "Kontur, który|trzyma formę.", "tekst": "…" }
+     ]
+   }
+   ```
+
+Ostatnia linia nagłówka rozdziału jest w kolorze akcentu. Dodatkowe sekcje premium: `baner` (hasło na całą szerokość z przyciskiem), `faq` (pytania przed wizytą, też jako dane dla Google) i pole `czas` przy usługach w cenniku.
+
 ## Co ma każda strona
 
 - Układ najpierw pod telefon: menu rozwijane, duży przycisk „Zadzwoń” przyklejony u dołu ekranu, na komputerze numer w nagłówku.
@@ -44,7 +69,7 @@ Najlepiej sprawdza się wideo pionowe 4:5, 5–8 sekund, w pętli, bez dźwięku
 | Pole | Opis |
 | --- | --- |
 | `slug` | Nazwa folderu wynikowego |
-| `branza` | `stomatolog`, `fryzjer` albo `gastronomia` |
+| `branza` | `stomatolog`, `fryzjer`, `gastronomia` albo `barber` |
 | `nazwa`, `nazwaKrotka` | Pełna nazwa firmy i krótka do nagłówka |
 | `naglowek`, `podtytul` | Główne hasło (znak `|` dzieli je na linie) i zdanie pod nim |
 | `hero` | `wideo`, `zdjecie`, `opisZdjecia` |
@@ -59,6 +84,9 @@ Najlepiej sprawdza się wideo pionowe 4:5, 5–8 sekund, w pętli, bez dźwięku
 | `zespol` | `imie`, `rola`, opcjonalnie `zdjecie` |
 | `galeria` | Lista `{ "src", "opis" }` |
 | `opinie` | `ocena`, `liczba`, `cytaty`, `linkOpinie`, `linkWystaw` |
+| `historia` | Kinowa historia: `klatki` i `rozdzialy` (pakiet premium) |
+| `baner` | `tekst` (znak `|` dzieli linie), `przycisk`, `link`, `zdjecie` |
+| `faq` | Lista `{ "pytanie", "odpowiedz" }` |
 | `seo` | `tytul` i `opis` strony w Google |
 
 ## Uwaga dla gabinetów lekarskich i stomatologicznych

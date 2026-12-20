@@ -216,3 +216,57 @@ cite { font-style: normal; color: var(--tekst-slaby); }
   .portret span { font-size: 2.4rem; }
 }
 [data-branza="fryzjer"] h1 { font-size: clamp(2.3rem, 7.2vw, 4.9rem); }
+
+/* ===== Kinowa historia (pakiet premium) ===== */
+.historia { position: relative; height: calc(var(--rozdzialy, 3) * 140vh); background: var(--tlo); }
+.historia-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-rows: 1fr auto; }
+.historia-tlo, .historia-cien { position: absolute; inset: 0; }
+.historia-plotno, .historia-start, .historia-tlo .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.historia.plotno-gotowe .historia-start { display: none; }
+.historia-cien { background: linear-gradient(90deg, color-mix(in srgb, var(--tlo) 88%, transparent) 0%, color-mix(in srgb, var(--tlo) 45%, transparent) 45%, transparent 75%),
+  linear-gradient(0deg, color-mix(in srgb, var(--tlo) 80%, transparent), transparent 30%); }
+.historia-tresc { position: relative; align-self: center; display: grid; padding-top: 72px; }
+.rozdzial { grid-area: 1 / 1; max-width: 38rem; opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease, visibility .6s; }
+.rozdzial.aktywny { opacity: 1; visibility: visible; transform: none; }
+.nad { color: var(--akcent); font-weight: 600; margin: 0 0 1.25rem; display: flex; align-items: center; gap: .75rem; }
+.nad::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
+.historia h1, .historia h2 { font-size: clamp(3rem, 10vw, 6.5rem); margin-bottom: .35em; }
+.historia .akcent, .baner .akcent { color: var(--akcent); }
+.historia .podtytul { color: var(--tekst); opacity: .85; }
+.historia-dol { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0 1.5rem; font-size: .9rem; }
+.pomin-historie { color: var(--tekst); text-decoration: none; display: flex; align-items: center; gap: .5rem; }
+.pomin-historie::before { content: "↓"; color: var(--akcent); }
+.postep { display: flex; align-items: center; gap: .75rem; font-variant-numeric: tabular-nums; color: var(--tekst-slaby); }
+.postep [data-numer] { color: var(--akcent); }
+.pasek { width: 72px; height: 2px; background: color-mix(in srgb, var(--tekst) 20%, transparent); overflow: hidden; }
+.pasek span { display: block; height: 100%; background: var(--akcent); transform-origin: left; transform: scaleX(0); }
+.adres-mini { color: var(--tekst-slaby); }
+[data-historia-strona] .gora { background: color-mix(in srgb, var(--tlo) 70%, transparent); position: fixed; left: 0; right: 0; }
+@media (max-width: 760px) {
+  .historia-cien { background: linear-gradient(0deg, color-mix(in srgb, var(--tlo) 92%, transparent) 0%, color-mix(in srgb, var(--tlo) 55%, transparent) 55%, color-mix(in srgb, var(--tlo) 20%, transparent) 100%); }
+  .historia-tresc { align-self: end; padding-bottom: 1rem; }
+  .adres-mini, .pomin-historie { display: none; }
+  .historia-dol { padding-bottom: 6rem; }
+}
+
+/* Typografia barbera: wąska, wysoka, wersaliki tylko w dużych nagłówkach */
+[data-branza="barber"] h1, [data-branza="barber"] h2 { text-transform: uppercase; font-weight: 800; letter-spacing: -.005em; line-height: .95; }
+[data-branza="barber"] .btn { border-radius: 2px; }
+[data-branza="barber"] .zakladki-lista button, [data-branza="barber"] .panel, [data-branza="barber"] .mapa, [data-branza="barber"] .status { border-radius: 2px; }
+
+/* Baner między sekcjami */
+.baner { padding: clamp(6rem, 16vw, 11rem) 0; text-align: center; background: linear-gradient(color-mix(in srgb, var(--tlo) 70%, transparent), color-mix(in srgb, var(--tlo) 70%, transparent)), var(--baner, var(--akcent-tlo)) center/cover; }
+.baner h2 { font-size: clamp(2.4rem, 8vw, 5.5rem); }
+.baner h2 span { display: block; }
+.baner .btn { margin-top: 1.5rem; }
+
+/* Pytania przed wizytą */
+.faq details { border-bottom: 1px solid color-mix(in srgb, var(--tekst) 14%, transparent); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; font-weight: 600; font-size: 1.15rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--akcent); font-size: 1.5rem; line-height: 1; transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 1.25rem; color: var(--tekst-slaby); max-width: 40em; }
+
+/* Czas usługi w cenniku */
+.czas { color: var(--tekst-slaby); font-size: .9rem; white-space: nowrap; font-variant-numeric: tabular-nums; }

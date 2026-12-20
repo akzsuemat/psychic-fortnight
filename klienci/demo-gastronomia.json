@@ -1,0 +1,101 @@
+{
+  "slug": "demo-gastronomia",
+  "branza": "gastronomia",
+  "nazwa": "Pizzeria Przykład",
+  "naglowek": "Pizza prosto|z pieca na drewno",
+  "podtytul": "Na miejscu, na wynos i z dowozem w promieniu 5 km. Ciasto dojrzewa 48 godzin.",
+  "telefon": "123 456 789",
+  "adres": {
+    "ulica": "ul. Przykładowa 3",
+    "kod": "81-001",
+    "miasto": "Gdynia",
+    "okolica": "Śródmieście"
+  },
+  "mapaZapytanie": "Gdynia Śródmieście",
+  "godziny": {
+    "pon": "12:00-22:00",
+    "wt": "12:00-22:00",
+    "sr": "12:00-22:00",
+    "czw": "12:00-22:00",
+    "pt": "12:00-23:00",
+    "sob": "12:00-23:00",
+    "nd": "13:00-21:00"
+  },
+  "atuty": [
+    "Dowóz do 5 km",
+    "Opcje wegańskie",
+    "Ogródek latem"
+  ],
+  "uslugi": [
+    {
+      "nazwa": "Pizza klasyczna",
+      "opis": "Ø 32 cm",
+      "pozycje": [
+        {
+          "nazwa": "Margherita",
+          "cena": "32 zł"
+        },
+        {
+          "nazwa": "Capricciosa",
+          "cena": "39 zł"
+        },
+        {
+          "nazwa": "Diavola",
+          "cena": "41 zł"
+        }
+      ]
+    },
+    {
+      "nazwa": "Pizza autorska",
+      "opis": "Ø 32 cm",
+      "pozycje": [
+        {
+          "nazwa": "Gruszka i gorgonzola",
+          "cena": "44 zł"
+        },
+        {
+          "nazwa": "Mortadela i pistacje",
+          "cena": "46 zł"
+        }
+      ]
+    },
+    {
+      "nazwa": "Do pizzy",
+      "pozycje": [
+        {
+          "nazwa": "Lemoniada domowa",
+          "cena": "14 zł"
+        },
+        {
+          "nazwa": "Tiramisu",
+          "cena": "19 zł"
+        }
+      ]
+    }
+  ],
+  "opinie": {
+    "ocena": "4,6",
+    "liczba": "412",
+    "cytaty": [
+      {
+        "tekst": "Ciasto jak w Neapolu, a obsługa bardzo sympatyczna.",
+        "autor": "Gość, opinia w Google"
+      },
+      {
+        "tekst": "Dowóz przyjechał w 30 minut i pizza była jeszcze gorąca.",
+        "autor": "Gość, opinia w Google"
+      }
+    ],
+    "linkOpinie": "https://www.google.com/maps"
+  },
+  "seo": {
+    "opis": "Pizzeria w Gdyni: pizza z pieca opalanego drewnem, na miejscu, na wynos i z dowozem. Menu, ceny i godziny otwarcia."
+  },
+  "oNas": {
+    "tytul": "Jak pieczemy",
+    "akapity": [
+      "Ciasto dojrzewa 48 godzin, a pizza piecze się 90 sekund w 450 stopniach.",
+      "Mąkę i pomidory sprowadzamy z Kampanii, a mozzarellę fior di latte dostajemy dwa razy w tygodniu."
+    ]
+  }
+}

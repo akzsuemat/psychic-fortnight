@@ -1,0 +1,113 @@
+{
+  "slug": "demo-fryzjer",
+  "branza": "fryzjer",
+  "nazwa": "Salon Fryzjerski Przykład",
+  "naglowek": "Fryzura, z którą|wyjdziesz pewniej",
+  "podtytul": "Strzyżenie, koloryzacja i stylizacja dla kobiet i mężczyzn w Podgórzu. Zwykle mamy wolny termin w tym samym tygodniu.",
+  "telefon": "123 456 789",
+  "adres": {
+    "ulica": "ul. Przykładowa 2",
+    "kod": "30-001",
+    "miasto": "Kraków",
+    "okolica": "Podgórze"
+  },
+  "mapaZapytanie": "Kraków Podgórze",
+  "godziny": {
+    "pon": "zamknięte",
+    "wt": "09:00-19:00",
+    "sr": "09:00-19:00",
+    "czw": "09:00-19:00",
+    "pt": "09:00-19:00",
+    "sob": "08:00-14:00",
+    "nd": "zamknięte"
+  },
+  "atuty": [
+    "Damskie i męskie",
+    "Koloryzacja bez amoniaku",
+    "Płatność kartą"
+  ],
+  "uslugi": [
+    {
+      "nazwa": "Strzyżenie",
+      "pozycje": [
+        {
+          "nazwa": "Damskie",
+          "cena": "od 90 zł"
+        },
+        {
+          "nazwa": "Męskie",
+          "cena": "60 zł"
+        },
+        {
+          "nazwa": "Dziecięce",
+          "cena": "45 zł"
+        }
+      ]
+    },
+    {
+      "nazwa": "Koloryzacja",
+      "pozycje": [
+        {
+          "nazwa": "Farbowanie odrostów",
+          "cena": "od 150 zł"
+        },
+        {
+          "nazwa": "Balayage",
+          "cena": "od 380 zł"
+        }
+      ]
+    },
+    {
+      "nazwa": "Stylizacja",
+      "pozycje": [
+        {
+          "nazwa": "Modelowanie",
+          "cena": "od 70 zł"
+        },
+        {
+          "nazwa": "Upięcie okolicznościowe",
+          "cena": "od 150 zł"
+        }
+      ]
+    }
+  ],
+  "zespol": [
+    {
+      "imie": "Kasia",
+      "rola": "Koloryzacja i balayage"
+    },
+    {
+      "imie": "Marta",
+      "rola": "Strzyżenie damskie"
+    },
+    {
+      "imie": "Tomek",
+      "rola": "Strzyżenie męskie i broda"
+    }
+  ],
+  "opinie": {
+    "ocena": "4,9",
+    "liczba": "128",
+    "cytaty": [
+      {
+        "tekst": "Najlepszy balayage, jaki miałam. Wracam co dwa miesiące.",
+        "autor": "Klientka, opinia w Google"
+      },
+      {
+        "tekst": "Szybko, miło i dokładnie tak, jak chciałem.",
+        "autor": "Klient, opinia w Google"
+      }
+    ],
+    "linkOpinie": "https://www.google.com/maps"
+  },
+  "seo": {
+    "opis": "Salon fryzjerski w Krakowie-Podgórzu: strzyżenie damskie i męskie, koloryzacja, balayage. Cennik i godziny otwarcia."
+  },
+  "oNas": {
+    "tytul": "O salonie",
+    "akapity": [
+      "Pracujemy w małym zespole, więc za każdym razem trafiasz do osoby, która pamięta Twoje włosy.",
+      "Przed koloryzacją robimy krótką konsultację i test pasma. Używamy farb bez amoniaku."
+    ]
+  }
+}

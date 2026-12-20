@@ -1,0 +1,31 @@
+{
+  "name": "psychic-fortnight",
+  "version": "1.0.0",
+  "description": "Generator responsywnych stron dla lokalnych firm",
+  "main": "index.js",
+  "scripts": {
+    "build": "node szablon/build.mjs",
+    "test": "node szablon/test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akzsuemat/psychic-fortnight.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/akzsuemat/psychic-fortnight/issues"
+  },
+  "homepage": "https://github.com/akzsuemat/psychic-fortnight#readme",
+  "dependencies": {
+    "@fontsource-variable/big-shoulders-display": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/syne": "^5.3.1",
+    "@fontsource-variable/work-sans": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1"
+  },
+  "private": true
+}

@@ -7,7 +7,7 @@ Jeden responsywny szablon (telefon, tablet, komputer) z wariantami dla branż: *
 1. Skopiuj najbliższy plik z `klienci/` (np. `demo-fryzjer.json`) i nazwij go nazwą klienta, np. `klienci/salon-anna.json`.
 2. Zmień w nim `slug` (nazwa folderu strony, np. `salon-anna`), dane firmy, godziny, usługi z cenami, zespół i opinie.
 3. Zdjęcia wrzuć do folderu `klienci/<slug>/` i podawaj je w pliku jako `img/nazwa.jpg`.
-4. Zbuduj stronę (potrzebny tylko Node.js, bez instalowania paczek):
+4. Za pierwszym razem zainstaluj czcionki (`npm install`), potem zbuduj stronę:
 
    ```
    node szablon/build.mjs klienci/salon-anna.json
@@ -17,9 +17,23 @@ Jeden responsywny szablon (telefon, tablet, komputer) z wariantami dla branż: *
 
 Bez argumentu `node szablon/build.mjs` buduje wszystkie pliki z `klienci/`.
 
+## Zdjęcia i wideo z Higgsfield
+
+Nagłówek ma miejsce na wideo albo duże zdjęcie, wycięte w kształt branży (łuk dla gabinetu, pastylka dla salonu, otwór pieca dla pizzerii). Bez pliku pokazuje się animowana grafika w kolorach klienta.
+
+```json
+"hero": { "wideo": "img/hero.mp4", "zdjecie": "img/hero.jpg", "opisZdjecia": "Wnętrze gabinetu" }
+```
+
+Najlepiej sprawdza się wideo pionowe 4:5, 5–8 sekund, w pętli, bez dźwięku, do ok. 4 MB. Zdjęcie służy jako okładka, zanim wideo się wczyta. Galeria przyjmuje zarówno zdjęcia, jak i krótkie pliki `.mp4`.
+
 ## Co ma każda strona
 
-- Układ najpierw pod telefon: duży przycisk „Zadzwoń” przyklejony u dołu ekranu, na komputerze numer w nagłówku.
+- Układ najpierw pod telefon: menu rozwijane, duży przycisk „Zadzwoń” przyklejony u dołu ekranu, na komputerze numer w nagłówku.
+- Jedno zaaranżowane wejście przy otwarciu strony: hasło wysuwa się linia po linii, a grafika się odsłania. Osoby z włączonym ograniczeniem ruchu widzą stronę bez animacji.
+- Status „Otwarte teraz” albo „Zamknięte, otwieramy jutro o 10:00” liczony z godzin klienta, z wyróżnionym dzisiejszym dniem.
+- Cennik w zakładkach, opinie przewijane przyciskami, galeria przesuwana palcem.
+- Własne czcionki hostowane razem ze stroną, bez Google Fonts.
 - Sekcje: nagłówek z atutami, o nas, usługi z cennikiem (w gastronomii „Menu”), zespół, galeria, opinie z Google, kontakt z godzinami, mapą i przyciskiem „Wyznacz trasę”.
 - Sekcje bez danych w pliku po prostu się nie pokazują.
 - Dane strukturalne schema.org (`Dentist`, `HairSalon`, `Restaurant`) z adresem i godzinami, które pomagają Google powiązać stronę z wizytówką.
@@ -32,7 +46,8 @@ Bez argumentu `node szablon/build.mjs` buduje wszystkie pliki z `klienci/`.
 | `slug` | Nazwa folderu wynikowego |
 | `branza` | `stomatolog`, `fryzjer` albo `gastronomia` |
 | `nazwa`, `nazwaKrotka` | Pełna nazwa firmy i krótka do nagłówka |
-| `naglowek`, `podtytul` | Główne hasło i zdanie pod nim |
+| `naglowek`, `podtytul` | Główne hasło (znak `|` dzieli je na linie) i zdanie pod nim |
+| `hero` | `wideo`, `zdjecie`, `opisZdjecia` |
 | `telefon`, `email` | Kontakt |
 | `adres` | `ulica`, `kod`, `miasto`, `okolica` |
 | `mapaZapytanie` | Co wpisać w mapę (domyślnie nazwa i adres) |

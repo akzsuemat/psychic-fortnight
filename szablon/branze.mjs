@@ -1,24 +1,41 @@
-// Ustawienia domyślne dla każdej branży. Klient może nadpisać każde pole w swoim pliku JSON.
+// Tożsamość wizualna każdej branży. Klient może nadpisać każde pole polem "wyglad" w swoim pliku JSON.
+// Czcionki są hostowane razem ze stroną (bez Google Fonts): szybciej i bez przesyłania danych odwiedzających.
+
+export const czcionki = {
+  bricolage: { rodzina: "Bricolage Grotesque", pakiet: "@fontsource-variable/bricolage-grotesque", plik: "bricolage-grotesque", waga: "200 800" },
+  figtree: { rodzina: "Figtree", pakiet: "@fontsource-variable/figtree", plik: "figtree", waga: "300 900" },
+  syne: { rodzina: "Syne", pakiet: "@fontsource-variable/syne", plik: "syne", waga: "400 800" },
+  manrope: { rodzina: "Manrope", pakiet: "@fontsource-variable/manrope", plik: "manrope", waga: "200 800" },
+  young: { rodzina: "Young Serif", pakiet: "@fontsource/young-serif", plik: "young-serif", waga: "400", stala: true },
+  worksans: { rodzina: "Work Sans", pakiet: "@fontsource-variable/work-sans", plik: "work-sans", waga: "100 900" },
+};
+
 export const branze = {
+  // Spokój i precyzja: chłodna mięta, głęboki atrament, łagodny łuk uśmiechu w nagłówku.
   stomatolog: {
     schemaType: "Dentist",
-    kolory: { akcent: "#0f766e", akcentJasny: "#ccfbf1", tlo: "#f8fafb", tekst: "#12302d" },
-    fonty: "family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600",
-    czcionki: { naglowki: "'Fraunces', Georgia, serif", tekst: "'Inter', system-ui, sans-serif" },
-    etykiety: { uslugi: "Zakres leczenia", cennik: "Cennik", zespol: "Zespół", przycisk: "Umów wizytę" },
+    motyw: "jasny",
+    kolory: { tlo: "#F3F8F7", powierzchnia: "#FFFFFF", tekst: "#0E2A33", tekstSlaby: "#4A6670", akcent: "#127C73", akcentTlo: "#D6EFEA", iskra: "#FF8A6B" },
+    naglowki: "bricolage", tekst: "figtree",
+    grafika: "usmiech",
+    etykiety: { uslugi: "Zakres leczenia", zespol: "Lekarze", galeria: "Gabinet", przycisk: "Umów wizytę", opinie: "Co mówią pacjenci" },
   },
+  // Pewność siebie salonu: śliwka i róż, duża, szeroka typografia, płynne pasma w nagłówku.
   fryzjer: {
     schemaType: "HairSalon",
-    kolory: { akcent: "#9a3412", akcentJasny: "#ffedd5", tlo: "#fffaf5", tekst: "#2b1a12" },
-    fonty: "family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600",
-    czcionki: { naglowki: "'Playfair Display', Georgia, serif", tekst: "'Inter', system-ui, sans-serif" },
-    etykiety: { uslugi: "Usługi", cennik: "Cennik", zespol: "Nasi styliści", przycisk: "Zarezerwuj termin" },
+    motyw: "jasny",
+    kolory: { tlo: "#F6EEF1", powierzchnia: "#FFFFFF", tekst: "#2E1027", tekstSlaby: "#6E4F64", akcent: "#A3175F", akcentTlo: "#F2D4E1", iskra: "#E8B04B" },
+    naglowki: "syne", tekst: "manrope",
+    grafika: "pasma",
+    etykiety: { uslugi: "Usługi i ceny", zespol: "Styliści", galeria: "Nasze prace", przycisk: "Zarezerwuj termin", opinie: "Co mówią klienci" },
   },
+  // Ciepło pieca: ciemny brąz, szafran i pomidor, żar unoszący się w nagłówku.
   gastronomia: {
     schemaType: "Restaurant",
-    kolory: { akcent: "#b91c1c", akcentJasny: "#fee2e2", tlo: "#fffbf2", tekst: "#2a1a10" },
-    fonty: "family=DM+Serif+Display&family=Inter:wght@400;500;600",
-    czcionki: { naglowki: "'DM Serif Display', Georgia, serif", tekst: "'Inter', system-ui, sans-serif" },
-    etykiety: { uslugi: "Menu", cennik: "Menu", zespol: "Kuchnia", przycisk: "Zadzwoń i zamów" },
+    motyw: "ciemny",
+    kolory: { tlo: "#1F120C", powierzchnia: "#2B1A12", tekst: "#F7E8D4", tekstSlaby: "#C9AE95", akcent: "#F2A93B", akcentTlo: "#3A2418", iskra: "#E0472B" },
+    naglowki: "young", tekst: "worksans",
+    grafika: "zar",
+    etykiety: { uslugi: "Menu", zespol: "Kuchnia", galeria: "Z naszego pieca", przycisk: "Zadzwoń i zamów", opinie: "Co mówią goście" },
   },
 };

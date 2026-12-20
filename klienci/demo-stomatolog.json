@@ -3,16 +3,34 @@
   "branza": "stomatolog",
   "nazwa": "Gabinet Stomatologiczny Przykład",
   "nazwaKrotka": "Stomatologia Przykład",
-  "naglowek": "Spokojne leczenie zębów dla całej rodziny",
+  "naglowek": "Spokojne leczenie|zębów dla całej rodziny",
   "podtytul": "Gabinet stomatologiczny pod Krakowem: leczenie zachowawcze, dzieci, ortodoncja, implanty i leczenie kanałowe pod mikroskopem.",
   "telefon": "123 456 789",
   "email": "kontakt@przyklad.pl",
-  "adres": { "ulica": "ul. Przykładowa 1", "kod": "32-090", "miasto": "Słomniki", "okolica": "powiat krakowski" },
+  "adres": {
+    "ulica": "ul. Przykładowa 1",
+    "kod": "32-090",
+    "miasto": "Słomniki",
+    "okolica": "powiat krakowski"
+  },
   "mapaZapytanie": "Słomniki",
   "rezerwacja": "https://www.znanylekarz.pl/",
-  "godziny": { "pon": "10:00-20:00", "wt": "10:00-20:00", "sr": "10:00-20:00", "czw": "10:00-20:00", "pt": "10:00-20:00", "sob": "09:00-15:00", "nd": "zamknięte" },
+  "godziny": {
+    "pon": "10:00-20:00",
+    "wt": "10:00-20:00",
+    "sr": "10:00-20:00",
+    "czw": "10:00-20:00",
+    "pt": "10:00-20:00",
+    "sob": "09:00-15:00",
+    "nd": "zamknięte"
+  },
   "godzinyUwaga": "W dni świąteczne godziny mogą się różnić. Prosimy o kontakt telefoniczny.",
-  "atuty": ["Leczenie pod mikroskopem", "Tomograf na miejscu", "Znieczulenie komputerowe", "Parking dla pacjentów"],
+  "atuty": [
+    "Leczenie pod mikroskopem",
+    "Tomograf na miejscu",
+    "Znieczulenie komputerowe",
+    "Parking dla pacjentów"
+  ],
   "oNas": {
     "tytul": "O gabinecie",
     "akapity": [
@@ -22,24 +40,83 @@
   },
   "uslugiWstep": "Informacje o zakresie leczenia i orientacyjnych cenach. Dokładny koszt ustalamy po konsultacji.",
   "uslugi": [
-    { "nazwa": "Stomatologia zachowawcza", "pozycje": [{ "nazwa": "Przegląd i plan leczenia", "cena": "od 150 zł" }, { "nazwa": "Wypełnienie", "cena": "od 250 zł" }] },
-    { "nazwa": "Chirurgia i implanty", "pozycje": [{ "nazwa": "Konsultacja chirurgiczna", "cena": "250 zł" }, { "nazwa": "Ekstrakcja", "cena": "250–800 zł" }, { "nazwa": "Implant", "cena": "od 3500 zł" }] },
-    { "nazwa": "Ortodoncja i dzieci", "pozycje": [{ "nazwa": "Konsultacja ortodontyczna", "cena": "od 200 zł" }, { "nazwa": "Wizyta adaptacyjna dziecka", "cena": "od 100 zł" }] }
+    {
+      "nazwa": "Stomatologia zachowawcza",
+      "pozycje": [
+        {
+          "nazwa": "Przegląd i plan leczenia",
+          "cena": "od 150 zł"
+        },
+        {
+          "nazwa": "Wypełnienie",
+          "cena": "od 250 zł"
+        }
+      ]
+    },
+    {
+      "nazwa": "Chirurgia i implanty",
+      "pozycje": [
+        {
+          "nazwa": "Konsultacja chirurgiczna",
+          "cena": "250 zł"
+        },
+        {
+          "nazwa": "Ekstrakcja",
+          "cena": "250–800 zł"
+        },
+        {
+          "nazwa": "Implant",
+          "cena": "od 3500 zł"
+        }
+      ]
+    },
+    {
+      "nazwa": "Ortodoncja i dzieci",
+      "pozycje": [
+        {
+          "nazwa": "Konsultacja ortodontyczna",
+          "cena": "od 200 zł"
+        },
+        {
+          "nazwa": "Wizyta adaptacyjna dziecka",
+          "cena": "od 100 zł"
+        }
+      ]
+    }
   ],
   "cennikUwaga": "Ceny mają charakter informacyjny i nie stanowią oferty handlowej.",
   "zespol": [
-    { "imie": "lek. dent. Anna Przykład", "rola": "Chirurgia, implantologia, periodontologia" },
-    { "imie": "lek. dent. Jan Przykład", "rola": "Leczenie kanałowe pod mikroskopem" },
-    { "imie": "lek. dent. Ewa Przykład", "rola": "Stomatologia dziecięca" }
+    {
+      "imie": "lek. dent. Anna Przykład",
+      "rola": "Chirurgia, implantologia, periodontologia"
+    },
+    {
+      "imie": "lek. dent. Jan Przykład",
+      "rola": "Leczenie kanałowe pod mikroskopem"
+    },
+    {
+      "imie": "lek. dent. Ewa Przykład",
+      "rola": "Stomatologia dziecięca"
+    }
   ],
   "opinie": {
-    "ocena": "4,7", "liczba": "56",
+    "ocena": "4,7",
+    "liczba": "56",
     "cytaty": [
-      { "tekst": "Od zawsze bałem się dentysty, a tutaj wszystko zostało spokojnie wytłumaczone.", "autor": "Pacjent, opinia w Google" },
-      { "tekst": "Wszystko można zrobić na miejscu, bez straty czasu na dojazdy.", "autor": "Pacjent, opinia w Google" }
+      {
+        "tekst": "Od zawsze bałem się dentysty, a tutaj wszystko zostało spokojnie wytłumaczone.",
+        "autor": "Pacjent, opinia w Google"
+      },
+      {
+        "tekst": "Wszystko można zrobić na miejscu, bez straty czasu na dojazdy.",
+        "autor": "Pacjent, opinia w Google"
+      }
     ],
     "linkOpinie": "https://www.google.com/maps"
   },
-  "seo": { "tytul": "Stomatolog Słomniki – Gabinet Stomatologiczny Przykład", "opis": "Gabinet stomatologiczny pod Słomnikami: leczenie zachowawcze, dzieci, ortodoncja, implanty. Godziny otwarcia, cennik, dojazd." },
+  "seo": {
+    "tytul": "Stomatolog Słomniki – Gabinet Stomatologiczny Przykład",
+    "opis": "Gabinet stomatologiczny pod Słomnikami: leczenie zachowawcze, dzieci, ortodoncja, implanty. Godziny otwarcia, cennik, dojazd."
+  },
   "stopkaInfo": "Strona ma charakter wyłącznie informacyjny."
 }

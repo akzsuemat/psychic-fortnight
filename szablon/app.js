@@ -47,7 +47,7 @@
 
   // Galeria: przyciski przewijają pas zdjęć
   const pas = $("[data-pas]");
-  $$("[data-przewin]").forEach((b) => b.addEventListener("click", () => {
+  if (pas) $$("[data-przewin]").forEach((b) => b.addEventListener("click", () => {
     pas.scrollBy({ left: Number(b.dataset.przewin) * pas.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }));
 
@@ -57,10 +57,14 @@
   const min = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
   const teraz = new Date(), dzis = (teraz.getDay() + 6) % 7, m = teraz.getHours() * 60 + teraz.getMinutes();
   let tekst = "", otwarte = false;
-  const g = G[dzis];
-  if (g && g.includes("-")) {
-    const [od, do_] = g.split("-");
-    if (m >= min(od) && m < min(do_)) { otwarte = true; tekst = `Otwarte teraz, do ${do_}`; }
+  const zakres = (g) => (g && g.includes("-") ? g.split("-") : null);
+  // Godziny mogą przechodzić przez północ (np. 18:00-02:00): wtedy wczorajszy zakres trwa jeszcze dziś rano
+  const wczoraj = zakres(G[(dzis + 6) % 7]);
+  if (wczoraj && min(wczoraj[1]) < min(wczoraj[0]) && m < min(wczoraj[1])) { otwarte = true; tekst = `Otwarte teraz, do ${wczoraj[1]}`; }
+  const z = zakres(G[dzis]);
+  if (!tekst && z) {
+    const [od, do_] = z, przezPolnoc = min(do_) < min(od);
+    if (m >= min(od) && (przezPolnoc || m < min(do_))) { otwarte = true; tekst = `Otwarte teraz, do ${do_}`; }
     else if (m < min(od)) tekst = `Zamknięte, otwieramy dziś o ${od}`;
   }
   if (!tekst) {

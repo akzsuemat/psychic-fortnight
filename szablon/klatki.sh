@@ -6,9 +6,10 @@
 set -euo pipefail
 WE="$1"; WY="$2"; N="${3:-120}"
 DL=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WE")
+if ! [[ "$DL" =~ ^[0-9.]+$ ]]; then echo "Nie udało się odczytać długości wideo: $WE" >&2; exit 1; fi
 FPS=$(python3 -c "print($N/$DL)")
 mkdir -p "$WY/desktop" "$WY/mobile"
 ffmpeg -loglevel error -y -i "$WE" -vf "fps=$FPS,scale=1600:-2" -frames:v "$N" -c:v libwebp -quality 72 -start_number 0 "$WY/desktop/frame-%04d.webp"
 MX="${MOBILE_X:-0.5}"
 ffmpeg -loglevel error -y -i "$WE" -vf "fps=$FPS,crop=ih*9/16:ih:(iw-ih*9/16)*$MX:0,scale=720:1280" -frames:v "$N" -c:v libwebp -quality 70 -start_number 0 "$WY/mobile/frame-%04d.webp"
-echo "Gotowe: $(ls "$WY/desktop" | wc -l) klatek w $WY (desktop i mobile)"
+echo "Gotowe: $(ls "$WY/desktop" | wc -l) klatek desktop i $(ls "$WY/mobile" | wc -l) mobile w $WY"

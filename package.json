@@ -1,10 +1,11 @@
 {
   "name": "psychic-fortnight",
   "version": "1.0.0",
-  "description": "Jeden responsywny szablon (telefon, tablet, komputer) z wariantami dla branż: **stomatolog**, **fryzjer**, **gastronomia**. Dla każdego klienta tworzysz jeden plik z danymi, a skrypt generuje gotową, statyczną stronę do wgrania na Hostinger albo serwer klienta.",
+  "description": "Generator responsywnych stron dla lokalnych firm",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node szablon/build.mjs",
+    "test": "node szablon/test.mjs"
   },
   "repository": {
     "type": "git",
@@ -17,7 +18,7 @@
     "url": "https://github.com/akzsuemat/psychic-fortnight/issues"
   },
   "homepage": "https://github.com/akzsuemat/psychic-fortnight#readme",
-  "devDependencies": {
+  "dependencies": {
     "@fontsource-variable/big-shoulders-display": "^5.3.1",
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/figtree": "^5.3.1",
@@ -25,5 +26,6 @@
     "@fontsource-variable/syne": "^5.3.1",
     "@fontsource-variable/work-sans": "^5.3.1",
     "@fontsource/young-serif": "^5.3.1"
-  }
+  },
+  "private": true
 }
